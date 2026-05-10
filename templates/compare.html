@@ -1,0 +1,28 @@
+{% extends "_base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Сравнение моделей классификации</h2>
+  <p>Лучшая модель по F1: <b>{{ best }}</b></p>
+  <h3>Метрики до и после GridSearchCV</h3>
+  <table>
+    <tr>
+      <th>Модель</th>
+      <th>Acc до</th><th>Acc после</th>
+      <th>F1 до</th><th>F1 после</th>
+      <th>Precision (после)</th><th>Recall (после)</th>
+    </tr>
+    {% for n, m in after.items() %}
+      <tr>
+        <td>{{ n }}</td>
+        <td>{{ '%.3f'|format(before[n]['Accuracy']) }}</td>
+        <td>{{ '%.3f'|format(m['Accuracy']) }}</td>
+        <td>{{ '%.3f'|format(before[n]['F1']) }}</td>
+        <td>{{ '%.3f'|format(m['F1']) }}</td>
+        <td>{{ '%.3f'|format(m['Precision']) }}</td>
+        <td>{{ '%.3f'|format(m['Recall']) }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="card">{{ roc_html|safe }}</div>
+{% endblock %}

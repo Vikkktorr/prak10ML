@@ -1,0 +1,25 @@
+# Большой исходный датасет
+Reviews.csv
+
+# Сгенерированные артефакты
+reviews_prepared.csv
+reviews.db
+artifacts.pkl
+student_report.png
+app.log
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# CatBoost / ML мусор
+catboost_info/
+
+# IDE
+.idea/
+.vscode/
+
+# Прочее
+2/
+hashes.txt

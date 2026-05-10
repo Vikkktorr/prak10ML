@@ -1,0 +1,17 @@
+{% extends "_base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Статистика по товарам</h2>
+  <table>
+    <tr><th>Товар</th><th>Средний рейтинг</th><th>Кол-во отзывов</th><th>Доля позитива</th></tr>
+    {% for s in stats %}
+      <tr>
+        <td>{{ s.product }}</td>
+        <td>{{ '%.2f'|format(s.avg_rating) }}</td>
+        <td>{{ s.count }}</td>
+        <td>{{ '%.0f%%'|format(s.positive*100) }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "_base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Оставить отзыв</h2>
+  <form method="post">
+    <textarea name="text" rows="3" placeholder="Ваш отзыв..." required></textarea>
+    <select name="product">
+      {% for p in products %}<option>{{ p }}</option>{% endfor %}
+    </select>
+    <select name="rating">
+      {% for r in [1,2,3,4,5] %}<option value="{{ r }}">{{ r }}★</option>{% endfor %}
+    </select>
+    <button type="submit">Отправить</button>
+  </form>
+  {% if pred %}
+    <p>Тональность: <span class="tag {{ 'pos' if pred.label=='позитивный' else 'neg' }}">{{ pred.label }}</span>
+       (уверенность {{ pred.proba }})</p>
+  {% endif %}
+  <p>Ваш ID: <code>{{ uid }}</code></p>
+</div>
+
+<div class="card">
+  <h3>Рекомендации для вас</h3>
+  <ul>{% for r in recs %}<li>{{ r }}</li>{% endfor %}</ul>
+</div>
+
+<div class="card">{{ rating_html|safe }}</div>
+{% if dyn_html %}<div class="card">{{ dyn_html|safe }}</div>{% endif %}
+{% if wc_html %}<div class="card"><h3>Облако слов</h3>{{ wc_html|safe }}</div>{% endif %}
+{% endblock %}

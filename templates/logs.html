@@ -1,0 +1,9 @@
+{% extends "_base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Последние 50 записей лога</h2>
+  <p>Доступ: <code>/logs?admin=dev</code> (только для разработчика)</p>
+  <pre style="font-size:12px;background:#0b1020;color:#cfd8ff;padding:14px;
+              border-radius:8px;overflow:auto;max-height:600px">{% for l in lines %}{{ l }}{% endfor %}</pre>
+</div>
+{% endblock %}

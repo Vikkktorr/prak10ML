@@ -1,0 +1,24 @@
+{% extends "_base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Кластеры отзывов</h2>
+  {{ plot_html|safe }}
+</div>
+<div class="card">
+  <h3>Описание кластеров</h3>
+  {% for c, d in info.items() %}
+    <div style="margin-bottom:14px;padding:10px;border-left:4px solid #3498db;background:#f8fbff">
+      <b>Кластер {{ c }}</b>
+      &nbsp;размер: {{ d.size }}
+      &nbsp;средняя тональность (доля позитива):
+      <span class="tag {{ 'pos' if d.pos_share>=0.5 else 'neg' }}">
+        {{ '%.0f%%'|format(d.pos_share*100) }}
+      </span>
+      <div>Топ-10 слов:
+        {% for w, _ in d.top_words %}<code>{{ w }}</code> {% endfor %}
+      </div>
+      <div>Примеры: {{ d.examples|join(' | ') }}</div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
